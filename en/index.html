@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FabLab ETSIT UPM | Digital Fabrication Lab</title>
+<meta name="description" content="FabLab ETSIT UPM: a new digital fabrication and prototyping lab at the School of Telecommunications Engineering. Join the community or support the project." />
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../assets/img/fablab-etsit-logo.png" />
+
+<!-- Typewriter font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+<script>
+  // Tailwind theme customization: retro synthwave palette
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "retro-bg": "#0d0221",
+          "retro-bg-2": "#170b3b",
+          "retro-panel": "#1a1030",
+          "neon-pink": "#ff2d95",
+          "neon-cyan": "#05d9e8",
+          "neon-yellow": "#f9f871",
+          "neon-purple": "#a855f7",
+          "neon-orange": "#ff8c42",
+        },
+        fontFamily: {
+          display: ['"Courier Prime"', "monospace"],
+          retro: ['"Courier Prime"', "monospace"],
+        },
+        boxShadow: {
+          "neon-pink": "0 0 5px #ff2d95, 0 0 20px #ff2d95, 0 0 45px #ff2d95",
+          "neon-cyan": "0 0 5px #05d9e8, 0 0 20px #05d9e8, 0 0 45px #05d9e8",
+          "neon-yellow": "0 0 5px #f9f871, 0 0 20px #f9f871",
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html {
+    font-size: 18px;
+  }
+
+  /* Base retro atmosphere */
+  body {
+    background-color: #0d0221;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.25), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(5, 217, 232, 0.2), transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(255, 45, 149, 0.15), transparent 50%);
+    font-family: "Courier Prime", monospace;
+    color: #f5f3ff;
+  }
+
+  .font-display {
+    font-family: "Courier Prime", monospace;
+  }
+
+  /* Scanline overlay for CRT feel */
+  .crt-scanlines::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 2px,
+      transparent 3px
+    );
+    z-index: 60;
+    mix-blend-mode: overlay;
+  }
+
+  /* Neon text glow helpers */
+  .text-glow-pink {
+    text-shadow: 0 0 6px #ff2d95, 0 0 18px #ff2d95, 0 0 40px rgba(255, 45, 149, 0.6);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 6px #05d9e8, 0 0 18px #05d9e8, 0 0 40px rgba(5, 217, 232, 0.6);
+  }
+  .text-glow-yellow {
+    text-shadow: 0 0 6px #f9f871, 0 0 16px rgba(249, 248, 113, 0.7);
+  }
+
+  /* Synthwave horizon grid for the hero background */
+  .synth-grid {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .synth-grid::after {
+    content: "";
+    position: absolute;
+    left: -50%;
+    right: -50%;
+    bottom: -10%;
+    height: 140%;
+    background-image:
+      linear-gradient(rgba(5, 217, 232, 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(5, 217, 232, 0.35) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(300px) rotateX(65deg);
+    animation: grid-scroll 6s linear infinite;
+    opacity: 0.5;
+  }
+  @keyframes grid-scroll {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 60px, 0 0; }
+  }
+
+  .sun-glow {
+    position: absolute;
+    left: 50%;
+    top: -70px;
+    width: 220px;
+    height: 220px;
+    transform: translateX(-50%);
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #f9f871 0%, #ff8c42 45%, #ff2d95 100%);
+    box-shadow: 0 0 80px rgba(255, 140, 66, 0.6);
+    opacity: 0.35;
+    filter: blur(2px);
+    z-index: 0;
+  }
+
+  /* Custom logo glow, used in the nav bar and the hero emblem */
+  .logo-glow {
+    filter: drop-shadow(0 0 6px rgba(5, 217, 232, 0.6)) drop-shadow(0 0 14px rgba(255, 122, 26, 0.45));
+  }
+
+  /* Arcade high-score style ticker for the student clubs section */
+  .marquee-viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 26s linear infinite;
+  }
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Distinct diagonal-stripe background to visually separate the hackathon section */
+  .hack-section-bg {
+    background-color: #12082c;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(255, 45, 149, 0.12) 0px, rgba(255, 45, 149, 0.12) 2px, transparent 2px, transparent 26px),
+      linear-gradient(180deg, rgba(168, 85, 247, 0.18), rgba(13, 2, 33, 0.4));
+  }
+
+  /* Glitch flicker for the hero title */
+  .glitch-active {
+    animation: glitch-flicker 0.25s linear 1;
+  }
+  @keyframes glitch-flicker {
+    0% { clip-path: inset(0 0 90% 0); transform: translate(-2px, 1px); }
+    20% { clip-path: inset(20% 0 60% 0); transform: translate(2px, -1px); }
+    40% { clip-path: inset(60% 0 10% 0); transform: translate(-1px, 2px); }
+    60% { clip-path: inset(10% 0 70% 0); transform: translate(1px, -2px); }
+    80% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 0); }
+    100% { clip-path: inset(0 0 0 0); transform: translate(0, 0); }
+  }
+
+  /* Retro cards */
+  .retro-card {
+    background: linear-gradient(145deg, #1a1030, #170b3b);
+    border: 2px solid rgba(5, 217, 232, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .retro-card:hover {
+    transform: translateY(-6px);
+    border-color: #ff2d95;
+    box-shadow: 0 0 25px rgba(255, 45, 149, 0.45);
+  }
+
+  /* Buttons */
+  .btn-neon-pink {
+    background-color: #ff2d95;
+    box-shadow: 0 0 10px rgba(255, 45, 149, 0.7);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .btn-neon-pink:hover {
+    background-color: #ff5cad;
+    box-shadow: 0 0 25px rgba(255, 45, 149, 0.95);
+    transform: translateY(-2px);
+  }
+  .btn-neon-cyan {
+    background-color: transparent;
+    border: 2px solid #05d9e8;
+    color: #05d9e8;
+    transition: all 0.2s ease;
+  }
+  .btn-neon-cyan:hover {
+    background-color: #05d9e8;
+    color: #0d0221;
+    box-shadow: 0 0 25px rgba(5, 217, 232, 0.85);
+    transform: translateY(-2px);
+  }
+
+  /* Progress bar shimmer */
+  .progress-fill {
+    background: linear-gradient(90deg, #ff2d95, #a855f7, #05d9e8);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+    box-shadow: 0 0 15px rgba(255, 45, 149, 0.6);
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+
+  /* Nav link active underline */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: #05d9e8;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after,
+  .nav-link.active-link::after {
+    width: 100%;
+  }
+  .nav-link.active-link {
+    color: #05d9e8;
+  }
+
+  ::selection {
+    background: #ff2d95;
+    color: #0d0221;
+  }
+
+  /* Scrollbar retro styling */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0221;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#ff2d95, #05d9e8);
+    border-radius: 6px;
+  }
+
+  .badge-tier {
+    box-shadow: 0 0 12px currentColor;
+  }
+</style>
+</head>
+
+<body class="crt-scanlines antialiased">
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-retro-bg/90 backdrop-blur border-b-2 border-neon-cyan/40">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#inicio" class="flex items-center gap-2 font-display text-neon-pink text-xs sm:text-sm text-glow-pink">
+          <img src="../assets/img/fablab-etsit-logo.png" alt="" class="h-8 w-8 logo-glow" aria-hidden="true" />
+          <span>FABLAB·ETSIT</span>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-3 text-xs font-semibold tracking-wide">
+          <a href="#que-es-un-fablab" class="nav-link hover:text-neon-cyan transition-colors">What is a FabLab?</a>
+          <a href="#proyecto" class="nav-link hover:text-neon-cyan transition-colors">The project</a>
+          <a href="#zonas" class="nav-link hover:text-neon-cyan transition-colors">Zones</a>
+          <a href="#equipamiento" class="nav-link hover:text-neon-cyan transition-colors">Equipment</a>
+          <a href="#clubes" class="nav-link hover:text-neon-cyan transition-colors">Student clubs</a>
+          <a href="#reparador" class="nav-link hover:text-neon-cyan transition-colors">Repair shop</a>
+          <a href="#impacto" class="nav-link hover:text-neon-cyan transition-colors">Impact</a>
+          <a href="#patrocinio" class="nav-link hover:text-neon-cyan transition-colors">Partners</a>
+          <a href="#quienes-somos" class="nav-link hover:text-neon-cyan transition-colors">About us</a>
+          <a href="#contacto" class="btn-neon-pink text-retro-bg font-bold px-4 py-2 rounded-full">Contact</a>
+          <a href="../" lang="es" class="nav-link hover:text-neon-cyan transition-colors">Español</a>
+        </div>
+
+        <button id="mobileMenuButton" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden text-neon-cyan text-2xl">
+          <span id="mobileMenuIcon">☰</span>
+        </button>
+      </div>
+
+      <!-- Mobile menu panel -->
+      <div id="mobileMenuPanel" class="hidden lg:hidden pb-4 flex flex-col gap-3 text-sm font-semibold">
+        <a href="#que-es-un-fablab" class="mobile-nav-link hover:text-neon-cyan">What is a FabLab?</a>
+        <a href="#proyecto" class="mobile-nav-link hover:text-neon-cyan">The project</a>
+        <a href="#zonas" class="mobile-nav-link hover:text-neon-cyan">Zones</a>
+        <a href="#equipamiento" class="mobile-nav-link hover:text-neon-cyan">Equipment</a>
+        <a href="#clubes" class="mobile-nav-link hover:text-neon-cyan">Student clubs</a>
+        <a href="#reparador" class="mobile-nav-link hover:text-neon-cyan">Repair shop</a>
+        <a href="#impacto" class="mobile-nav-link hover:text-neon-cyan">Impact</a>
+        <a href="#patrocinio" class="mobile-nav-link hover:text-neon-cyan">Partners</a>
+        <a href="#quienes-somos" class="mobile-nav-link hover:text-neon-cyan">About us</a>
+        <a href="#contacto" class="mobile-nav-link btn-neon-pink text-retro-bg font-bold px-4 py-2 rounded-full text-center">Contact</a>
+        <a href="../" lang="es" class="mobile-nav-link hover:text-neon-cyan">Español</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ 1. HERO ============ -->
+  <section id="inicio" class="relative pt-32 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden min-h-[90vh] flex items-center">
+    <div class="synth-grid"></div>
+    <div class="sun-glow"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center">
+      <img src="../assets/img/fablab-etsit-logo.png" alt="FabLab ETSIT UPM logo" class="h-20 sm:h-24 mx-auto mb-6 logo-glow" />
+
+      <p class="font-display text-neon-cyan text-glow-cyan text-[10px] sm:text-xs mb-6 tracking-widest">ETSIT · UPM · BUILDING A BASEMENT</p>
+
+      <h1 id="heroTitle" class="font-display text-3xl sm:text-5xl lg:text-6xl leading-tight text-neon-pink text-glow-pink mb-6">
+        FABLAB<br class="hidden sm:block" /> ETSIT UPM
+      </h1>
+
+      <p class="text-lg sm:text-2xl font-bold text-neon-yellow text-glow-yellow mb-4">
+        Where ideas are soldered, printed and brought to life.
+      </p>
+
+      <p class="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto mb-10">
+        A new digital fabrication and prototyping space open to students, faculty and companies.
+        3D printing, CNC, laser cutting, electronics and much more, right in the Telecommunications campus.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+        <a href="#clubes" class="w-full sm:w-auto btn-neon-pink text-retro-bg font-bold px-8 py-3 rounded-full text-sm sm:text-base">
+          🎓 I'm a student
+        </a>
+        <a href="#patrocinio" class="w-full sm:w-auto btn-neon-cyan font-bold px-8 py-3 rounded-full text-sm sm:text-base">
+          🤝 Become a partner
+        </a>
+      </div>
+
+      <!-- Project status and progress bar -->
+      <div class="max-w-xl mx-auto bg-retro-panel/80 border-2 border-neon-purple/50 rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3 text-xs sm:text-sm font-bold">
+          <span class="text-neon-cyan">🚀 Project status</span>
+          <span id="progressPercentageLabel" class="text-neon-yellow">0%</span>
+        </div>
+        <div class="w-full h-5 bg-retro-bg rounded-full overflow-hidden border border-neon-cyan/40">
+          <div id="fundingProgressBar" class="progress-fill h-full rounded-full" style="width: 0%"
+               data-target-amount="100" data-current-amount="10"></div>
+        </div>
+        <div class="flex items-center justify-between mt-3 text-[11px] sm:text-xs text-slate-300">
+          <span><span id="progressCurrentLabel">0</span> complete</span>
+          <span>Target: 100%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1b. QUICK ZONES TICKER (moved up front, arcade high-score style) ============ -->
+  <div class="marquee-viewport border-y-2 border-dashed border-neon-pink/40 py-4 bg-retro-panel/60">
+    <div class="marquee-track">
+      <div class="flex items-center gap-10 pr-10 text-sm sm:text-base font-bold whitespace-nowrap">
+        <span class="text-neon-cyan">🖨️ 3D PRINTING</span>
+        <span class="text-neon-pink">🧪 RESIN & UV CURING</span>
+        <span class="text-neon-yellow">⚙️ CNC</span>
+        <span class="text-neon-cyan">🔦 LASER CUTTING</span>
+        <span class="text-neon-pink">🔧 SOLDERING STATION</span>
+        <span class="text-neon-yellow">🛠️ REPAIR AREA</span>
+        <span class="text-neon-cyan">🎓 MULTIPURPOSE ROOM</span>
+      </div>
+      <div class="flex items-center gap-10 pr-10 text-sm sm:text-base font-bold whitespace-nowrap" aria-hidden="true">
+        <span class="text-neon-cyan">🖨️ 3D PRINTING</span>
+        <span class="text-neon-pink">🧪 RESIN & UV CURING</span>
+        <span class="text-neon-yellow">⚙️ CNC</span>
+        <span class="text-neon-cyan">🔦 LASER CUTTING</span>
+        <span class="text-neon-pink">🔧 SOLDERING STATION</span>
+        <span class="text-neon-yellow">🛠️ REPAIR AREA</span>
+        <span class="text-neon-cyan">🎓 MULTIPURPOSE ROOM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 2. WHAT IS A FABLAB ============ -->
+  <section id="que-es-un-fablab" class="relative py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-5 gap-10 items-center">
+      <div class="md:col-span-3">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// GETTING STARTED</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-6">What is a FabLab?</h2>
+        <p class="text-slate-200 mb-4 leading-relaxed">
+          A <span class="text-neon-yellow font-bold">Fab Lab</span> (digital fabrication laboratory) is a
+          place to play, create, learn and invent. It provides access to the environment, skills, materials
+          and advanced technology needed to make <span class="text-neon-cyan font-bold">almost anything</span>.
+        </p>
+        <p class="text-slate-200 leading-relaxed">
+          There is an international network of more than <span class="text-neon-yellow font-bold">1,750 Fab Labs</span> in
+          over 100 countries, supported by the Fab Foundation and listed on fablabs.io: an open community of
+          makers, artists, scientists, engineers, educators and students who share tools and knowledge.
+        </p>
+      </div>
+      <div class="md:col-span-2 retro-card rounded-2xl p-6 text-center">
+        <p class="text-3xl mb-3">🌍</p>
+        <p class="font-bold text-neon-cyan mb-2">The international FabLab network</p>
+        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+          We're building the space. Our goal is to join the international fablabs.io network in 2027.
+        </p>
+        <span class="inline-block text-xs font-bold px-4 py-2 rounded-full bg-neon-yellow/15 text-neon-yellow badge-tier">🚧 Under construction · Targeting 2027</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PROJECT SUMMARY ============ -->
+  <section id="proyecto" class="relative py-20 px-4 sm:px-6 lg:px-8 bg-retro-bg-2/60">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// THE PROJECT</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-6 leading-relaxed">
+          Bringing ETSIT's "catacombs" back to life
+        </h2>
+        <p class="text-slate-200 mb-4 leading-relaxed">
+          In the basement of ETSIT UPM's Building A, a long-underused space is becoming the school's new
+          <span class="text-neon-yellow font-bold">digital fabrication and prototyping lab</span>.
+          It's an open, public space for the whole community, especially the university community: a place to explore <i>maker</i> culture and <i>do it yourself</i> (DIY), turning ideas into soldered circuits, printed parts and working prototypes.
+        </p>
+        <p class="text-slate-200 mb-4 leading-relaxed">
+          The goal is simple but ambitious: to give students across Ciudad Universitaria, research groups
+          and student clubs a modern, shared and open workshop equipped with the technology to bring their ideas to life.
+        </p>
+        <p class="text-slate-200 leading-relaxed">
+          With support from the school, students, research institutes and partner companies,
+          we'll bring this project to life and restore a space at the heart of ETSIT's <i>maker</i> community.
+        </p>
+      </div>
+      <div class="retro-card rounded-2xl p-8 text-center">
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <p class="font-display text-neon-yellow text-2xl sm:text-3xl text-glow-yellow">+300 m²</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2">of new makerspace</p>
+          </div>
+          <div>
+            <p class="font-display text-neon-cyan text-2xl sm:text-3xl text-glow-cyan">4</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2">dedicated zones</p>
+          </div>
+          <div>
+            <p class="font-display text-neon-pink text-2xl sm:text-3xl text-glow-pink">20+</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2">machines</p>
+          </div>
+          <div>
+            <p class="font-display text-neon-yellow text-2xl sm:text-3xl text-glow-yellow">10000+</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2">potential users at Ciudad Universitaria</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theoretical / conceptual layout map, playful synthwave placeholder until the real Building A blueprint exists -->
+    <div class="max-w-5xl mx-auto mt-16">
+      <div class="text-center mb-6">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-3 text-glow-cyan">// WHAT WILL THE FABLAB LOOK LIKE?</p>
+        <h3 class="font-display text-lg sm:text-2xl text-neon-yellow text-glow-yellow">A possible layout for the FabLab</h3>
+      </div>
+      <div class="retro-card rounded-2xl p-3 sm:p-5">
+           <img src="../assets/img/fablab-layout-map.png"
+             alt="Conceptual retro video-game-style floor plan showing the planned FabLab areas: multipurpose room, 3D printing, CNC and laser, soldering bench, repair shop, storage, club area and entrances."
+             class="w-full h-auto rounded-lg" loading="lazy" />
+      </div>
+      <p class="text-xs sm:text-sm text-slate-400 text-center mt-4 max-w-2xl mx-auto">
+        This is a concept sketch inspired by the Fab Foundation's "Chicago" reference layout. The final plans aren't ready yet, but we're aiming for something just as cool — or even better!
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 4. LABORATORY ZONES ============ -->
+  <section id="zonas" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// LAB AREAS</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink">Spaces to make things</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="retro-card rounded-2xl p-6">
+          <div class="text-4xl mb-4">🖨️</div>
+          <h3 class="font-display text-sm text-neon-yellow text-glow-yellow mb-3">3D printing</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Not just plastic FDM: also <span class="font-bold text-white">SLA resin printing with a UV curing station</span>,
+            plus metal printing for functional prototypes, research, precision parts and degree-project models — or simply <i>for fun!</i>
+          </p>
+        </article>
+
+        <article class="retro-card rounded-2xl p-6">
+          <div class="text-4xl mb-4">⚙️</div>
+          <h3 class="font-display text-sm text-neon-yellow text-glow-yellow mb-3">CNC and laser cutting</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            CNC milling and laser cutting or engraving for wood, acrylic and circuit boards,
+            ideal for enclosures, props and rapid prototyping.
+          </p>
+        </article>
+
+        <article class="retro-card rounded-2xl p-6">
+          <div class="text-4xl mb-4">🔧</div>
+          <h3 class="font-display text-sm text-neon-yellow text-glow-yellow mb-3">Soldering bench</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Soldering stations, microscopes and electronics tools to build, repair and debug prototype boards,
+            and work on radio-frequency circuits.
+          </p>
+        </article>
+
+        <article class="retro-card rounded-2xl p-6">
+          <div class="text-4xl mb-4">🎓</div>
+          <h3 class="font-display text-sm text-neon-yellow text-glow-yellow mb-3">Multipurpose room</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            A training space for workshops, courses, talks, company presentations and introductions
+            to digital design and fabrication tools.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. STUDENT CLUBS HUB ============ -->
+  <section id="clubes" class="py-20 px-4 sm:px-6 lg:px-8 bg-retro-bg-2/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// FOR STUDENT CLUBS</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-4">A workshop for student clubs</h2>
+        <p class="text-slate-300 max-w-2xl mx-auto">
+          The FabLab <span class="text-neon-yellow font-bold">is an open, shared workshop</span> for the whole ETSIT community. It's a great place for clubs to meet, tinker and make things for their own projects: <span class="font-bold text-white">props</span>
+          for a play, or custom <span class="font-bold text-white">merchandise</span> such as keyrings and coasters.
+        </p>
+        <p class="text-slate-300 max-w-2xl mx-auto">
+          In Deportivo? Print a figurine for the table football! In Delta? Fix that speaker! In Ícaro? Design a drone to film your climbing! In Satelec? Make awards for the best companies! Part of the <i>"Cubo"</i>, "Euri" or "Radio"? You get the idea. Whatever your club, <span class="text-neon-cyan font-bold">there's a place for you at the FabLab</span>.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="retro-card rounded-2xl p-6">
+          <p class="text-3xl mb-3">🤝</p>
+          <h3 class="font-bold text-neon-yellow mb-2">An open meeting place</h3>
+          <p class="text-sm text-slate-300">No booking needed: <span class="font-bold text-white">any club can use the lab</span>, just like the rest of the community, to rehearse, build and create.</p>
+        </div>
+        <div class="retro-card rounded-2xl p-6">
+          <p class="text-3xl mb-3">🛠️</p>
+          <h3 class="font-bold text-neon-yellow mb-2">Build your props</h3>
+          <p class="text-sm text-slate-300"><span class="font-bold text-white">3D printing and laser cutting</span> for theatre sets, costumes and event props. <span class="font-bold text-white">Give that foam board a new shape!</span>
+          </p>
+        </div>
+        <div class="retro-card rounded-2xl p-6">
+          <p class="text-3xl mb-3">👕</p>
+          <h3 class="font-bold text-neon-yellow mb-2">Custom merchandise</h3>
+          <p class="text-sm text-slate-300">Personalise <span class="font-bold text-white">hoodies, badges and keyrings</span> for graduations, sports events and club campaigns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5b. HACKATHONS (own section with a distinct background) ============ -->
+  <section id="hack" class="hack-section-bg py-20 px-4 sm:px-6 lg:px-8 border-y-2 border-neon-purple/40">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-block font-display text-[10px] sm:text-xs px-4 py-2 rounded-full bg-neon-pink/15 text-neon-pink badge-tier mb-5">👾 INSERT COIN</span>
+        <h3 class="font-display text-xl sm:text-3xl text-neon-yellow text-glow-yellow mb-4">Hackathons at the FabLab</h3>
+        <p class="text-slate-200 max-w-3xl mx-auto leading-relaxed">
+          The FabLab is the ideal place to host <span class="font-bold text-white">hackathons and innovation sprints</span>.
+          With digital fabrication tools at hand, teams can <span class="text-neon-cyan font-bold">rapidly prototype their ideas</span>,
+          from electronic devices to physical or digital models, in a collaborative environment that encourages creativity and
+          <span class="font-bold text-white">real-time problem-solving</span>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="font-display text-neon-pink text-lg sm:text-xl text-glow-pink">24-48H</p>
+          <p class="text-xs text-slate-300 mt-2">of non-stop making</p>
+        </div>
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="font-display text-neon-cyan text-lg sm:text-xl text-glow-cyan">🏆</p>
+          <p class="text-xs text-slate-300 mt-2">prizes and recognition</p>
+        </div>
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="font-display text-neon-yellow text-lg sm:text-xl text-glow-yellow">🤝</p>
+          <p class="text-xs text-slate-300 mt-2">mentors from partner companies</p>
+        </div>
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="font-display text-neon-pink text-lg sm:text-xl text-glow-pink">🖨️</p>
+          <p class="text-xs text-slate-300 mt-2">prototyping with real machines</p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="#contacto" class="inline-block btn-neon-cyan font-bold px-8 py-3 rounded-full text-sm sm:text-base">
+          🕹️ I want to host a hackathon here
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. REPAIR SHOP ============ -->
+  <section id="reparador" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="retro-card rounded-2xl p-8 min-w-0 order-2 md:order-1">
+        <ul class="space-y-4 text-sm text-slate-200">
+          <li class="flex gap-3"><span class="text-neon-yellow">①</span> Bring your broken device to the lab whenever you like.</li>
+          <li class="flex gap-3"><span class="text-neon-yellow">②</span> Students and volunteers will help you diagnose the problem.</li>
+          <li class="flex gap-3"><span class="text-neon-yellow">③</span> We'll help you repair your own consumer electronics: laptops, phones, small appliances and more.</li>
+          <li class="flex gap-3"><span class="text-neon-yellow">④</span> If it can't be fixed, we'll recycle its components responsibly.</li>
+        </ul>
+        <div class="mt-6 pt-6 border-t border-neon-cyan/30">
+          <p class="text-xs font-bold text-neon-cyan mb-2">☕ MORE THAN A REPAIR EVENT</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Inspired by <span class="font-bold text-white">Repair Cafés</span>, we'll organise <span class="text-neon-yellow font-bold">regular meet-ups with volunteers</span>:
+            bring your gadget and a coffee, and we'll look for a fix together. No special skills or sign-up needed.
+          </p>
+        </div>
+      </div>
+      <div class="min-w-0 order-1 md:order-2">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// SUSTAINABILITY: REPAIR, DON'T THROW AWAY!</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-6">🛠️ The Repair Shop</h2>
+        <p class="text-slate-200 mb-4 leading-relaxed">
+          In <span class="font-bold text-white">maker and DIY culture, everything can be repaired</span>. The FabLab is your place to
+          <span class="text-neon-yellow font-bold">extend the life of electronic devices</span>. Is your coffee machine
+          or toaster broken, but you're not sure where to start? Bring the device and any spare parts, then learn to diagnose and fix real problems with
+          <span class="font-bold text-white">volunteers from the community</span>.
+        </p>
+        <p class="text-slate-200 mb-4 leading-relaxed">
+          <span class="text-neon-cyan font-bold">Less electronic waste</span>, more practical skills, and a community that takes care of its technology
+          instead of throwing it away at the first fault. Don't let anyone say you only buy new things —
+          <span class="font-bold text-white">we fix things here</span>!
+        </p>
+        <p class="text-slate-200 leading-relaxed">
+          Our goal is to <span class="font-bold text-white">make repair part of everyday life</span>,
+          <span class="font-bold text-white">keep practical knowledge alive</span> and <span class="text-neon-cyan font-bold">bring together the school's community, students, faculty and staff</span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. ACADEMIC IMPACT ============ -->
+  <section id="impacto" class="py-20 px-4 sm:px-6 lg:px-8 bg-retro-bg-2/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// ACADEMIC IMPACT</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink">One lab, 3 degrees, 10 master's programmes, 1,000 ideas</h2>
+        <p class="text-slate-200 mb-4 leading-relaxed">
+          The FabLab offers <span class="text-neon-yellow font-bold">hands-on learning</span> to complement
+          the theory taught in ETSIT's bachelor's and master's programmes. Students can apply their knowledge to
+          <span class="font-bold text-white">real projects</span>, build working prototypes and develop technical skills,
+          give their <span class="font-bold text-white">bachelor's and master's theses</span> a boost, or start personal projects.
+          Tinker with Arduino, ESP32 and other <i>maker</i> boards. The lab also encourages
+          <span class="text-neon-cyan font-bold">collaboration across degree programmes</span> and interdisciplinary innovation.
+        </p>
+
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="retro-card rounded-2xl p-6">
+          <div class="text-4xl mb-4">🦾</div>
+          <h3 class="font-bold text-neon-yellow mb-3">Biomedical Engineering</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Design and fabrication of functional 3D-printed prosthetics, wearable devices for monitoring vital signs,
+            and biocompatible enclosures for medical sensors.
+          </p>
+        </article>
+
+        <article class="retro-card rounded-2xl p-6">
+          <div class="text-4xl mb-4">💾</div>
+          <h3 class="font-bold text-neon-yellow mb-3">Data Engineering</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Embedded Linux systems for IoT and <i>edge computing</i> projects, with custom enclosures
+            made in the lab for sensors and data-collection nodes.
+          </p>
+        </article>
+
+        <article class="retro-card rounded-2xl p-6">
+          <div class="text-4xl mb-4">📡</div>
+          <h3 class="font-bold text-neon-yellow mb-3">Telecommunications Engineering</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Assemble and solder custom PCBs, integrate antennas and build RF test benches
+            for wireless communications projects.
+          </p>
+        </article>
+      </div>
+
+      <!-- Callout aimed specifically at faculty -->
+      <div class="retro-card rounded-2xl p-6 sm:p-8 mt-10 max-w-4xl mx-auto text-center">
+        <p class="text-3xl mb-3">🧑‍🏫</p>
+        <h3 class="font-bold text-neon-cyan mb-3">For faculty</h3>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Do you teach at ETSIT or elsewhere at Ciudad Universitaria? Use the FabLab to help students
+          <span class="font-bold text-white">take your course projects a step further</span>:
+          turn an exercise into <span class="text-neon-yellow font-bold">a real part, a soldered circuit or a working prototype</span>
+          <span class="text-neon-cyan font-bold">they can make and take home</span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. VISITAS A LA ESCUELA ============ -->
+<section id="visitas" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// VISITS TO THE SCHOOL</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink">A highlight of the school for visitors</h2>
+        <p class="text-slate-300 max-w-2xl mx-auto">
+          No school visit should end without seeing the FabLab — and maybe printing a little keepsake! The lab is a
+          <span class="text-neon-yellow font-bold">must-see stop</span> for the many groups who visit the school:
+          students in the <span class="font-bold text-white">ESO+Empresa work-experience programme</span>,
+          <span class="font-bold text-white">sixth-form students</span>, children at the
+          <span class="font-bold text-white">ETSIT day camp</span>, <span class="font-bold text-white">international visitors</span> and
+          <span class="font-bold text-white">conference delegates</span>. They can all
+          <span class="text-neon-cyan font-bold">discover digital fabrication and maker culture first-hand</span>,
+          and leave with more than a leaflet: <span class="text-neon-cyan font-bold">a souvenir printed or cut in the FabLab</span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FABLAB EQUIPMENT ============ -->
+  <section id="equipamiento" class="py-20 px-4 sm:px-6 lg:px-8 bg-retro-bg-2/60 border-y-2 border-neon-cyan/25">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// EQUIPMENT RADAR</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-5">FabLab equipment</h2>
+        <p class="text-slate-300 leading-relaxed">
+          A snapshot of the equipment planned for the FabLab: tools for designing, making and learning.
+          If you'd like to support the project with equipment, materials or other help, we'd love to hear from you.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="retro-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative h-40 bg-retro-bg flex items-center justify-center overflow-hidden border-b border-neon-cyan/30">
+            <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(rgba(5,217,232,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(5,217,232,.3) 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <span class="absolute top-3 left-3 font-display text-[9px] text-neon-cyan">FAB / 01</span>
+            <div class="relative z-10 w-24 h-24 drop-shadow-[0_0_18px_rgba(5,217,232,0.55)]" aria-hidden="true">
+              <div class="absolute left-4 right-4 top-1 bottom-1 border-x-4 border-t-4 border-slate-300/80 rounded-t-sm"></div>
+              <div class="absolute left-6 right-6 top-5 h-px bg-neon-cyan"></div>
+              <div class="absolute left-1/2 top-4 -translate-x-1/2 w-4 h-4 rounded-sm bg-slate-200"></div>
+              <div class="absolute left-1/2 top-8 -translate-x-1/2 w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[8px] border-t-neon-pink"></div>
+              <div class="absolute left-5 right-5 bottom-5 h-1.5 bg-neon-cyan/80"></div>
+              <div class="absolute left-7 right-7 bottom-6 h-5 border-b-2 border-x-2 border-neon-pink/80"></div>
+              <div class="absolute right-1 top-8 w-3 h-3 rounded-full border-2 border-neon-yellow bg-retro-bg"></div>
+            </div>
+            <span class="absolute bottom-3 right-3 text-[9px] font-bold tracking-widest text-slate-400">FDM · MULTI-MATERIAL</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-neon-cyan mb-2">ADDITIVE MANUFACTURING</p>
+            <h3 class="font-bold text-white mb-2">Advanced 3D printing</h3>
+            <p class="text-xs text-slate-300 leading-relaxed flex-1">Enclosed printer for PLA, PETG, TPU and reinforced technical materials, with filament-management accessories.</p>
+            <div class="mt-5 pt-4 border-t border-neon-cyan/20 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-neon-cyan">PLANNED EQUIPMENT</span>
+              <span class="text-neon-cyan" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="retro-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative h-40 bg-retro-bg flex items-center justify-center overflow-hidden border-b border-neon-pink/30">
+            <div class="absolute inset-0 opacity-40" style="background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(255,45,149,.18) 12px 14px);"></div>
+            <span class="absolute top-3 left-3 font-display text-[9px] text-neon-pink">FAB / 02</span>
+            <span class="relative text-7xl drop-shadow-[0_0_18px_rgba(255,45,149,0.55)]" aria-hidden="true">⚡</span>
+            <span class="absolute bottom-3 right-3 text-[9px] font-bold tracking-widest text-slate-400">CUTTING · ENGRAVING</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-neon-pink mb-2">CUTTING & ENGRAVING</p>
+            <h3 class="font-bold text-white mb-2">Medium-format laser cutter</h3>
+            <p class="text-xs text-slate-300 leading-relaxed flex-1">Laser system with extraction and safety features for cutting and engraving wood, acrylic and other compatible materials.</p>
+            <div class="mt-5 pt-4 border-t border-neon-pink/20 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-neon-cyan">PLANNED EQUIPMENT</span>
+              <span class="text-neon-cyan" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="retro-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative h-40 bg-retro-bg flex items-center justify-center overflow-hidden border-b border-neon-yellow/30">
+            <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(45deg, transparent 48%, rgba(249,248,113,.45) 49%, transparent 51%), linear-gradient(-45deg, transparent 48%, rgba(249,248,113,.3) 49%, transparent 51%); background-size: 34px 34px;"></div>
+            <span class="absolute top-3 left-3 font-display text-[9px] text-neon-yellow">FAB / 03</span>
+            <span class="relative text-7xl drop-shadow-[0_0_18px_rgba(249,248,113,0.45)]" aria-hidden="true">⚙️</span>
+            <span class="absolute bottom-3 right-3 text-[9px] font-bold tracking-widest text-slate-400">WOOD · LARGE FORMAT</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-neon-yellow mb-2">MACHINING</p>
+            <h3 class="font-bold text-white mb-2">Large-format CNC router</h3>
+            <p class="text-xs text-slate-300 leading-relaxed flex-1">Work area for milling wood and making large parts.</p>
+            <div class="mt-5 pt-4 border-t border-neon-yellow/20 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-neon-cyan">PLANNED EQUIPMENT</span>
+              <span class="text-neon-cyan" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="retro-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative h-40 bg-retro-bg flex items-center justify-center overflow-hidden border-b border-neon-cyan/30">
+            <div class="absolute inset-0 opacity-35" style="background: radial-gradient(ellipse at center, rgba(5,217,232,.3), transparent 68%), repeating-linear-gradient(0deg, transparent 0 17px, rgba(5,217,232,.18) 17px 18px);"></div>
+            <span class="absolute top-3 left-3 font-display text-[9px] text-neon-cyan">FAB / 04</span>
+            <span class="relative text-7xl drop-shadow-[0_0_18px_rgba(5,217,232,0.55)]" aria-hidden="true">🔬</span>
+            <span class="absolute bottom-3 right-3 text-[9px] font-bold tracking-widest text-slate-400">SOLDERING · TEST</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-neon-cyan mb-2">ELECTRONICS</p>
+            <h3 class="font-bold text-white mb-2">Soldering and test bench</h3>
+            <p class="text-xs text-slate-300 leading-relaxed flex-1">Precision soldering stations and basic test equipment for building, repairing and testing prototypes.</p>
+            <div class="mt-5 pt-4 border-t border-neon-cyan/20 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-neon-cyan">PLANNED EQUIPMENT</span>
+              <span class="text-neon-cyan" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="retro-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative h-40 bg-retro-bg flex items-center justify-center overflow-hidden border-b border-neon-pink/30">
+            <div class="absolute inset-0 opacity-35" style="background-image: linear-gradient(rgba(255,45,149,.25) 1px, transparent 1px), linear-gradient(90deg, rgba(255,45,149,.25) 1px, transparent 1px); background-size: 20px 20px;"></div>
+            <span class="absolute top-3 left-3 font-display text-[9px] text-neon-pink">FAB / 05</span>
+            <span class="relative text-7xl drop-shadow-[0_0_18px_rgba(255,45,149,0.55)]" aria-hidden="true">💻</span>
+            <span class="absolute bottom-3 right-3 text-[9px] font-bold tracking-widest text-slate-400">CAD · CAM · DESIGN</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-neon-pink mb-2">COMPUTING</p>
+            <h3 class="font-bold text-white mb-2">Design workstations</h3>
+            <p class="text-xs text-slate-300 leading-relaxed flex-1">Workstations for 3D design, CAD/CAM, file preparation and machine control.</p>
+            <div class="mt-5 pt-4 border-t border-neon-pink/20 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-neon-cyan">PLANNED EQUIPMENT</span>
+              <span class="text-neon-cyan" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="retro-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative h-40 bg-retro-bg flex items-center justify-center overflow-hidden border-b border-neon-yellow/30">
+            <div class="absolute inset-0 opacity-30" style="background: repeating-linear-gradient(0deg, transparent 0 16px, rgba(249,248,113,.22) 16px 17px), repeating-linear-gradient(90deg, transparent 0 16px, rgba(249,248,113,.22) 16px 17px);"></div>
+            <span class="absolute top-3 left-3 font-display text-[9px] text-neon-yellow">FAB / 06</span>
+            <span class="relative text-7xl drop-shadow-[0_0_18px_rgba(249,248,113,0.45)]" aria-hidden="true">🪑</span>
+            <span class="absolute bottom-3 right-3 text-[9px] font-bold tracking-widest text-slate-400">TABLES · CHAIRS</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-neon-yellow mb-2">WORKSPACE</p>
+            <h3 class="font-bold text-white mb-2">Tables and furniture</h3>
+            <p class="text-xs text-slate-300 leading-relaxed flex-1">Work tables, chairs and cabinets to organise the lab and store tools and materials.</p>
+            <div class="mt-5 pt-4 border-t border-neon-yellow/20 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-neon-cyan">PLANNED EQUIPMENT</span>
+              <span class="text-neon-cyan" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="retro-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative h-40 bg-retro-bg flex items-center justify-center overflow-hidden border-b border-neon-cyan/30">
+            <div class="absolute inset-0 opacity-35" style="background: radial-gradient(circle at center, rgba(5,217,232,.35), transparent 65%), repeating-linear-gradient(135deg, transparent 0 18px, rgba(5,217,232,.2) 18px 19px);"></div>
+            <span class="absolute top-3 left-3 font-display text-[9px] text-neon-cyan">FAB / 07</span>
+            <span class="relative text-7xl drop-shadow-[0_0_18px_rgba(5,217,232,0.55)]" aria-hidden="true">🔌</span>
+            <span class="absolute bottom-3 right-3 text-[9px] font-bold tracking-widest text-slate-400">CABLES · COMPONENTS</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-neon-cyan mb-2">WORKSHOP SUPPLIES</p>
+            <h3 class="font-bold text-white mb-2">Electronics consumables</h3>
+            <p class="text-xs text-slate-300 leading-relaxed flex-1">Wires, connectors, breadboards, solder and components for building and testing prototypes.</p>
+            <div class="mt-5 pt-4 border-t border-neon-cyan/20 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-neon-cyan">PLANNED EQUIPMENT</span>
+              <span class="text-neon-cyan" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="retro-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative h-40 bg-retro-bg flex items-center justify-center overflow-hidden border-b border-neon-pink/30">
+            <div class="absolute inset-0 opacity-35" style="background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(255,45,149,.2) 18px 19px), repeating-linear-gradient(0deg, transparent 0 18px, rgba(5,217,232,.16) 18px 19px);"></div>
+            <span class="absolute top-3 left-3 font-display text-[9px] text-neon-pink">FAB / 08</span>
+            <span class="relative text-7xl drop-shadow-[0_0_18px_rgba(255,45,149,0.55)]" aria-hidden="true">🔋</span>
+            <span class="absolute bottom-3 right-3 text-[9px] font-bold tracking-widest text-slate-400">LIPO · ENERGY STORAGE</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-neon-pink mb-2">MOBILE PROTOTYPING</p>
+            <h3 class="font-bold text-white mb-2">Batteries</h3>
+            <p class="text-xs text-slate-300 leading-relaxed flex-1">Batteries for prototypes, robotics and drones.</p>
+            <div class="mt-5 pt-4 border-t border-neon-pink/20 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-neon-cyan">PLANNED EQUIPMENT</span>
+              <span class="text-neon-cyan" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="retro-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative h-40 bg-retro-bg flex items-center justify-center overflow-hidden border-b border-neon-yellow/30">
+            <div class="absolute inset-0 opacity-35" style="background-image: linear-gradient(90deg, rgba(249,248,113,.3) 1px, transparent 1px), linear-gradient(rgba(249,248,113,.3) 1px, transparent 1px); background-size: 28px 28px;"></div>
+            <span class="absolute top-3 left-3 font-display text-[9px] text-neon-yellow">FAB / 09</span>
+            <span class="relative text-7xl drop-shadow-[0_0_18px_rgba(249,248,113,0.45)]" aria-hidden="true">✂️</span>
+            <span class="absolute bottom-3 right-3 text-[9px] font-bold tracking-widest text-slate-400">VINYL · 61 CM</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-neon-yellow mb-2">VINYL CUTTING</p>
+            <h3 class="font-bold text-white mb-2">Vinyl cutter</h3>
+            <p class="text-xs text-slate-300 leading-relaxed flex-1">61 cm cutting width for lettering, signage, stencils and project customisation.</p>
+            <div class="mt-5 pt-4 border-t border-neon-yellow/20 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-neon-cyan">PLANNED EQUIPMENT</span>
+              <span class="text-neon-cyan" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neon-cyan/25 pt-6">
+        <p class="text-sm text-slate-300">Would you like to support any part of the project?</p>
+        <a href="#contacto" class="btn-neon-cyan font-bold px-6 py-3 rounded-full text-sm">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. BECOME A PARTNER ============ -->
+  <section id="patrocinio" class="py-20 px-4 sm:px-6 lg:px-8 border-t-2 border-neon-cyan/25">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// BECOME A PARTNER</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-4">Join the project</h2>
+        <p class="text-slate-300 max-w-3xl mx-auto leading-relaxed">
+          Becoming a <span class="font-bold text-white">partner, sponsor or collaborator</span> helps the FabLab ETSIT
+          <span class="text-neon-yellow font-bold">bring digital fabrication to the whole university community</span>, creating
+          equal opportunities for future makers, scientists, artists, entrepreneurs and engineers.
+          We use digital fabrication tools and knowledge to create spaces for exploration, learning and turning big ideas into reality.
+          <span class="text-neon-cyan font-bold">Get in touch</span> to explore the many ways you can support
+          this project as it takes shape.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="text-2xl mb-2">🏷️</p>
+          <p class="text-sm font-bold text-neon-yellow">Name a workbench or room</p>
+        </div>
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="text-2xl mb-2">🧵</p>
+          <p class="text-sm font-bold text-neon-yellow">Donate consumables</p>
+        </div>
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="text-2xl mb-2">🎟️</p>
+          <p class="text-sm font-bold text-neon-yellow">Offers for our community</p>
+        </div>
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="text-2xl mb-2">🏆</p>
+          <p class="text-sm font-bold text-neon-yellow">Sponsor challenges or prizes</p>
+        </div>
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="text-2xl mb-2">🖥️</p>
+          <p class="text-sm font-bold text-neon-yellow">Donate computers, printers or machinery</p>
+        </div>
+        <div class="retro-card rounded-2xl p-5 text-center">
+          <p class="text-2xl mb-2">💬</p>
+          <p class="text-sm font-bold text-neon-yellow">Have another idea? Tell us!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9a2. SPONSORSHIP TIERS ============ -->
+  <section id="niveles" class="py-20 px-4 sm:px-6 lg:px-8 bg-retro-bg-2/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// PARTNERSHIP LEVELS</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-4">How we'd like to work with companies</h2>
+        <p class="text-slate-300 max-w-2xl mx-auto">
+          No companies are sponsoring the FabLab yet, but <span class="font-bold text-white">these are some partnership levels we have in mind</span> for when our first partners come on board.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-10">
+        <div class="retro-card rounded-2xl p-6 border-t-4 border-t-neon-cyan">
+          <span class="badge-tier inline-block text-xs font-bold px-3 py-1 rounded-full bg-neon-cyan/20 text-neon-cyan mb-4">BRONZE LEVEL</span>
+          <p class="text-2xl font-display text-neon-cyan mb-4">🔷</p>
+          <ul class="text-sm text-slate-300 space-y-2">
+            <li>✔ Logo on the website and lab signage</li>
+            <li>✔ Mention on social media</li>
+            <li>✔ Access to open days</li>
+          </ul>
+        </div>
+        <div class="retro-card rounded-2xl p-6 border-t-4 border-t-neon-pink relative">
+          <span class="absolute -top-3 right-4 bg-neon-pink text-retro-bg text-[10px] font-bold px-3 py-1 rounded-full">MOST POPULAR</span>
+          <span class="badge-tier inline-block text-xs font-bold px-3 py-1 rounded-full bg-neon-pink/20 text-neon-pink mb-4">SILVER LEVEL</span>
+          <p class="text-2xl font-display text-neon-pink mb-4">🔶</p>
+          <ul class="text-sm text-slate-300 space-y-2">
+            <li>✔ Everything in Bronze</li>
+            <li>✔ Naming a workbench or piece of equipment</li>
+            <li>✔ Annual technical talk in the multipurpose room</li>
+            <li>✔ Priority access to recruitment workshops</li>
+          </ul>
+        </div>
+        <div class="retro-card rounded-2xl p-6 border-t-4 border-t-neon-yellow">
+          <span class="badge-tier inline-block text-xs font-bold px-3 py-1 rounded-full bg-neon-yellow/20 text-neon-yellow mb-4">GOLD LEVEL</span>
+          <p class="text-2xl font-display text-neon-yellow mb-4">🏆</p>
+          <ul class="text-sm text-slate-300 space-y-2">
+            <li>✔ Everything in Silver</li>
+            <li>✔ Naming a full FabLab area</li>
+            <li>✔ Collaboration on student projects and theses</li>
+            <li>✔ Priority to sponsor challenges and prizes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="#contacto" class="inline-block btn-neon-pink text-retro-bg font-bold px-8 py-3 rounded-full text-sm sm:text-base">
+          🤝 I want to become a partner
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9b. RESEARCH INSTITUTES ============ -->
+  <section id="institutos" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// FOR RESEARCH INSTITUTES</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-6">A workshop for research equipment and prototyping</h2>
+        <p class="text-slate-200 mb-4 leading-relaxed">
+          We invite research institutes across Ciudad Universitaria to use the FabLab as a
+          <span class="text-neon-yellow font-bold">shared prototyping workshop</span> for the research community,
+          with <span class="font-bold text-white">metal printing, CNC routing, laser cutting and large-format plotting</span>
+          maintained and operated by our team.
+        </p>
+        <p class="text-xs text-slate-400 mt-4">
+          We'd love to hear from research institutes. IES, ISOM, CEMDATIC, IPTC or anyone else: could the FabLab help with a need you have? Get in touch!
+        </p>
+      </div>
+      <div class="retro-card rounded-2xl p-8 text-center">
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <p class="text-3xl mb-2">🔩</p>
+            <p class="text-xs sm:text-sm text-slate-300">Metal printing</p>
+          </div>
+          <div>
+            <p class="text-3xl mb-2">⚙️</p>
+            <p class="text-xs sm:text-sm text-slate-300">CNC routing</p>
+          </div>
+          <div>
+            <p class="text-3xl mb-2">🔆</p>
+            <p class="text-xs sm:text-sm text-slate-300">Laser cutting</p>
+          </div>
+          <div>
+            <p class="text-3xl mb-2">🖨️</p>
+            <p class="text-xs sm:text-sm text-slate-300">Large-format plotting</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9c. UNIVERSITY-INDUSTRY CHAIRS ============ -->
+  <section id="catedras" class="py-20 px-4 sm:px-6 lg:px-8 bg-retro-bg-2/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// FOR UNIVERSITY-INDUSTRY CHAIRS</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-4">Your own workshop at ETSIT</h2>
+        <p class="text-slate-300 max-w-3xl mx-auto leading-relaxed">
+          University-industry chairs can make a great team with the lab. Alongside their offices and staff at ETSIT,
+          the FabLab can be their go-to workshop for prototyping and running prize challenges for students — and for
+          <span class="text-neon-yellow font-bold">spotting technical talent</span> among the participants.
+        </p>
+        <p class="text-xs text-slate-400 max-w-2xl mx-auto mt-3">
+          Are you an ETSIT university-industry chair interested in sponsoring or collaborating with the FabLab? Join us!
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="retro-card rounded-2xl p-6 border-t-4 border-t-neon-cyan text-center">
+          <p class="text-3xl mb-4">🧪</p>
+          <h3 class="font-bold text-neon-cyan mb-2">Prototype your ideas</h3>
+          <p class="text-sm text-slate-300">Access to 3D printing, CNC, laser cutting and electronics to turn your R&D projects into real objects.</p>
+        </div>
+        <div class="retro-card rounded-2xl p-6 border-t-4 border-t-neon-pink text-center relative">
+          <span class="absolute -top-3 right-4 bg-neon-pink text-retro-bg text-[10px] font-bold px-3 py-1 rounded-full">TOP</span>
+          <p class="text-3xl mb-4">🏆</p>
+          <h3 class="font-bold text-neon-pink mb-2">Sponsor a challenge</h3>
+          <p class="text-sm text-slate-300">Set a prize challenge connected to your field and let ETSIT's students take it on.</p>
+        </div>
+        <div class="retro-card rounded-2xl p-6 border-t-4 border-t-neon-yellow text-center">
+          <p class="text-3xl mb-4">🎣</p>
+          <h3 class="font-bold text-neon-yellow mb-2">Find technical talent</h3>
+          <p class="text-sm text-slate-300">Meet resourceful students as they build, solder and debug right in front of you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9d. DONATIONS ============ -->
+  <section id="donaciones" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// DONATIONS</p>
+      <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-6">Donations</h2>
+      <p class="text-slate-200 leading-relaxed">
+        We work to <span class="text-neon-yellow font-bold">make digital fabrication tools and knowledge accessible to everyone</span> at ETSIT.
+        This access helps society — especially students and the university community — <span class="font-bold text-white">solve technical challenges</span> and
+        create opportunities through hands-on invention. Donations support the day-to-day running and growth of the FabLab:
+        <span class="font-bold text-white">consumables, machine maintenance and new equipment</span>.
+        To learn more about supporting the lab's educational projects or helping us get started,
+        <span class="text-neon-cyan font-bold">get in touch</span>. Thank you for your interest and support!
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 9e. USAGE FEES ============ -->
+  <section id="tarifas" class="py-20 px-4 sm:px-6 lg:px-8 bg-retro-bg-2/60">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// USAGE FEES</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-4">Non-profit, but maintenance still costs money</h2>
+        <p class="text-slate-300 max-w-2xl mx-auto">
+          The FabLab is <span class="font-bold text-white">not-for-profit</span>. Usage fees will cover
+          <span class="text-neon-yellow font-bold">machine maintenance, new equipment and consumables</span>. Rates will vary
+          depending on your connection to the school.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="retro-card rounded-2xl p-6 text-center">
+          <p class="text-2xl mb-2">🎓</p>
+          <h3 class="font-bold text-neon-cyan mb-2">ETSIT community</h3>
+          <p class="text-sm text-slate-300">Reduced rate for students, faculty and professional services staff.</p>
+        </div>
+        <div class="retro-card rounded-2xl p-6 text-center">
+          <p class="text-2xl mb-2">🏛️</p>
+          <h3 class="font-bold text-neon-pink mb-2">Rest of UPM</h3>
+          <p class="text-sm text-slate-300">Mid-range rate for other schools and university centres.</p>
+        </div>
+        <div class="retro-card rounded-2xl p-6 text-center">
+          <p class="text-2xl mb-2">🌍</p>
+          <h3 class="font-bold text-neon-yellow mb-2">External users</h3>
+          <p class="text-sm text-slate-300">Standard rate for individuals and organisations outside the university.</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-400 text-center mt-6">Rates are still to be defined and approved by the school.</p>
+    </div>
+  </section>
+
+  <!-- ============ 9f. ABOUT US ============ -->
+  <section id="quienes-somos" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// ABOUT US</p>
+      <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-6">A project just getting started</h2>
+      <p class="text-slate-200 leading-relaxed mb-4">
+        FabLab ETSIT UPM is an initiative of the school's <span class="text-neon-yellow font-bold">Management</span>,
+        supported by the Deputy Directorates for Economic Affairs and Infrastructure, and for Research and Doctoral Studies.
+        <span class="font-bold text-white">Josué Pagán, an ETSIT professor, is driving the project</span> to create an open space
+        for learning, prototyping and collaboration.
+      </p>
+      <p class="text-slate-200 leading-relaxed">
+        Have an idea, want to collaborate or simply want to know more? <span class="text-neon-cyan font-bold">Let's talk!</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 10. CONTACT & WAITLIST ============ -->
+  <section id="contacto" class="py-20 px-4 sm:px-6 lg:px-8 bg-retro-bg-2/60">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="font-display text-neon-cyan text-[10px] sm:text-xs mb-4 text-glow-cyan">// GET INVOLVED</p>
+        <h2 class="font-display text-xl sm:text-3xl text-neon-pink text-glow-pink mb-4">Let's talk</h2>
+        <p class="text-slate-300">
+          Have a proposal, a question or an idea for collaborating? Write to Josué or contact the school's Management and Deputy Directorates directly.
+        </p>
+      </div>
+
+      <div class="retro-card rounded-2xl p-6 sm:p-8 grid sm:grid-cols-2 gap-x-8 gap-y-6">
+        <div>
+          <p class="text-sm font-bold text-neon-yellow mb-1">Josué Pagán · project lead</p>
+          <a href="mailto:j.pagan@upm.es?subject=FabLab%20ETSIT%20contact" class="text-sm text-neon-cyan hover:underline break-all">j.pagan@upm.es</a>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-neon-yellow mb-1">School Management</p>
+          <a href="mailto:director.etsit@upm.es" class="text-sm text-neon-cyan hover:underline break-all">director.etsit@upm.es</a>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-neon-yellow mb-1">Deputy Directorate for Economic Affairs and Infrastructure</p>
+          <a href="mailto:subdirector.aeconomicos.etsit@upm.es" class="text-sm text-neon-cyan hover:underline break-all">subdirector.aeconomicos.etsit@upm.es</a>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-neon-yellow mb-1">Deputy Directorate for Research and Doctoral Studies</p>
+          <a href="mailto:subdireccion.id.etsit@upm.es" class="text-sm text-neon-cyan hover:underline break-all">subdireccion.id.etsit@upm.es</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="py-10 px-4 sm:px-6 lg:px-8 border-t-2 border-neon-cyan/30 text-center">
+    <p class="font-display text-neon-pink text-xs text-glow-pink mb-3">FABLAB · <a href="https://www.etsit.upm.es" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-glow-cyan hover:underline"> ETSIT UPM ↗</a></p>
+    <p class="text-sm text-slate-400">
+      School of Telecommunications Engineering, Av. Complutense 30, 28040 Madrid · Technical University of Madrid
+    </p>
+    <p class="text-xs text-slate-400 mt-4">International FabLab network (we aim to join in 2027):</p>
+    <div class="flex flex-wrap items-center justify-center gap-4 mt-2 text-sm font-bold">
+      <a href="https://fablabs.io/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-glow-cyan hover:underline">fablabs.io ↗</a>
+      <a href="https://fabfoundation.org/" target="_blank" rel="noopener noreferrer" class="text-neon-pink hover:text-glow-pink hover:underline">Fab Foundation ↗</a>
+    </div>
+    <p class="text-xs text-slate-500 mt-4">© <span id="currentYearLabel"></span> FabLab ETSIT UPM. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ---------------------------------------------------------------
+    // Mobile navigation menu toggle
+    // ---------------------------------------------------------------
+    const mobileMenuButton = document.getElementById("mobileMenuButton");
+    const mobileMenuPanel = document.getElementById("mobileMenuPanel");
+    const mobileMenuIcon = document.getElementById("mobileMenuIcon");
+
+    function toggleMobileMenu() {
+      const isMenuHidden = mobileMenuPanel.classList.contains("hidden");
+      mobileMenuPanel.classList.toggle("hidden");
+      mobileMenuButton.setAttribute("aria-expanded", String(isMenuHidden));
+      mobileMenuIcon.textContent = isMenuHidden ? "✕" : "☰";
+    }
+
+    mobileMenuButton.addEventListener("click", toggleMobileMenu);
+
+    // Close mobile menu whenever a link inside it is clicked
+    document.querySelectorAll(".mobile-nav-link").forEach((linkElement) => {
+      linkElement.addEventListener("click", () => {
+        mobileMenuPanel.classList.add("hidden");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileMenuIcon.textContent = "☰";
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Highlight the active navigation link based on scroll position
+    // ---------------------------------------------------------------
+    const observedSections = document.querySelectorAll("section[id]");
+    const desktopNavLinks = document.querySelectorAll(".nav-link");
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const currentSectionId = entry.target.getAttribute("id");
+
+          desktopNavLinks.forEach((linkElement) => {
+            const linkTargetId = linkElement.getAttribute("href")?.replace("#", "");
+            linkElement.classList.toggle("active-link", linkTargetId === currentSectionId);
+          });
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+
+    observedSections.forEach((sectionElement) => sectionObserver.observe(sectionElement));
+
+    // ---------------------------------------------------------------
+    // Animated co-funding progress bar (counts up once visible)
+    // ---------------------------------------------------------------
+    const fundingProgressBar = document.getElementById("fundingProgressBar");
+    const progressPercentageLabel = document.getElementById("progressPercentageLabel");
+    const progressCurrentLabel = document.getElementById("progressCurrentLabel");
+
+    function animateFundingProgress() {
+      const targetAmount = Number(fundingProgressBar.dataset.targetAmount);
+      const currentAmount = Number(fundingProgressBar.dataset.currentAmount);
+      const targetPercentage = Math.min(100, Math.round((currentAmount / targetAmount) * 100));
+
+      const animationDurationMs = 1500;
+      const animationStartTime = performance.now();
+
+      function updateProgressFrame(frameTime) {
+        const elapsedRatio = Math.min(1, (frameTime - animationStartTime) / animationDurationMs);
+        const easedRatio = 1 - Math.pow(1 - elapsedRatio, 3); // ease-out cubic
+
+        const displayedPercentage = Math.round(easedRatio * targetPercentage);
+        const displayedAmount = Math.round(easedRatio * currentAmount);
+
+        fundingProgressBar.style.width = `${displayedPercentage}%`;
+        progressPercentageLabel.textContent = `${displayedPercentage}%`;
+        progressCurrentLabel.textContent = displayedAmount.toLocaleString("es-ES");
+
+        if (elapsedRatio < 1) {
+          requestAnimationFrame(updateProgressFrame);
+        }
+      }
+
+      requestAnimationFrame(updateProgressFrame);
+    }
+
+    let hasFundingProgressAnimated = false;
+    const heroSectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasFundingProgressAnimated) {
+            hasFundingProgressAnimated = true;
+            animateFundingProgress();
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    heroSectionObserver.observe(fundingProgressBar);
+
+    // ---------------------------------------------------------------
+    // Occasional retro glitch flicker on the hero title
+    // ---------------------------------------------------------------
+    const heroTitle = document.getElementById("heroTitle");
+
+    function triggerGlitchEffect() {
+      heroTitle.classList.add("glitch-active");
+      window.setTimeout(() => heroTitle.classList.remove("glitch-active"), 300);
+    }
+
+    window.setInterval(triggerGlitchEffect, 4500);
+
+    // Pre-fill the contact reason when a sponsorship CTA is used elsewhere
+    function requestSponsorshipMeeting() {
+      const reasonSelect = document.getElementById("reasonSelect");
+      reasonSelect.value = "reunion-patrocinio";
+      document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // ---------------------------------------------------------------
+    // Footer current year
+    // ---------------------------------------------------------------
+    document.getElementById("currentYearLabel").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
