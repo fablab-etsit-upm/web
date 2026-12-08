@@ -17,3 +17,10 @@ Lista de tareas solicitadas por el usuario. Todas completadas en esta ronda.
 - [x] "El Reparador" ampliado con el enfoque de evento social tipo Repair Café (Medialab Matadero como referencia).
 
 Si surgen más rondas de cambios, añadir aquí nuevas tareas.
+
+## Ronda: modo claro (2026-12-08)
+
+- [x] Modo claro de la web con botón ☀/☾ en la cabecera (ES y EN). Se recuerda por navegador. Por defecto sigue el modo oscuro. También se puede forzar con `?theme=light` en la URL.
+  - Estilos en `assets/css/theme-light.css` y lógica en `assets/js/theme.js`, compartidos por las dos versiones.
+- [x] Banco de materiales para presentaciones en modo claro (fuera del repo, en Drive: `~/Drive/proyectos/fablab/presentaciones/`): plantilla .pptx/.potx, fondos, fuentes y paleta.
+- [ ] Logo definitivo (después: regenerar la plantilla de presentaciones).

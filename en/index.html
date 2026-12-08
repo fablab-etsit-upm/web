@@ -269,6 +269,10 @@
     box-shadow: 0 0 12px currentColor;
   }
 </style>
+
+<!-- Light theme ("modo claro"): toggle in the nav, choice saved per browser -->
+<link rel="stylesheet" href="../assets/css/theme-light.css" />
+<script src="../assets/js/theme.js"></script>
 </head>
 
 <body class="crt-scanlines antialiased">
@@ -294,11 +298,15 @@
           <a href="#quienes-somos" class="nav-link hover:text-neon-cyan transition-colors">About us</a>
           <a href="#contacto" class="btn-neon-pink text-retro-bg font-bold px-4 py-2 rounded-full">Contact</a>
           <a href="../" lang="es" class="nav-link hover:text-neon-cyan transition-colors">Español</a>
+          <button type="button" class="theme-toggle" data-theme-toggle data-label-light="Switch to light mode" data-label-dark="Switch to dark mode" aria-label="Switch to light mode">☀</button>
         </div>
 
-        <button id="mobileMenuButton" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden text-neon-cyan text-2xl">
-          <span id="mobileMenuIcon">☰</span>
-        </button>
+        <div class="lg:hidden flex items-center gap-3">
+          <button type="button" class="theme-toggle" data-theme-toggle data-label-light="Switch to light mode" data-label-dark="Switch to dark mode" aria-label="Switch to light mode">☀</button>
+          <button id="mobileMenuButton" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden text-neon-cyan text-2xl">
+            <span id="mobileMenuIcon">☰</span>
+          </button>
+        </div>
       </div>
 
       <!-- Mobile menu panel -->
